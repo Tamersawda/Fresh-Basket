@@ -1,0 +1,53 @@
+name: groccery_app
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  carousel_slider: ^5.1.1
+  http: ^1.6.0
+  firebase_core: ^4.4.0
+  firebase_auth: ^6.1.4
+  firebase_app_check: 
+  cloud_firestore: ^6.1.2
+  bottom_navy_bar: ^6.1.0
+  image_picker: ^1.2.1
+  firebase_storage: ^13.0.6
+  random_string: ^2.3.1
+  cached_network_image: ^3.4.1
+  fluttertoast: ^8.2.14
+  flutter_riverpod: ^3.2.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+  lottie: ^3.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.10.5
+  freezed: ^3.2.3
+  json_serializable: ^6.11.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/glogo.jpg
+    - assets/cart.json
+    - assets/car.png
+    - assets/veg.png
+    - assets/straw.png
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/font/Poppins-SemiBold.ttf
+          weight: 600
