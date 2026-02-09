@@ -20,12 +20,13 @@ class ProductGrid extends ConsumerWidget {
         final products = snapshot.docs;
 
         return GridView.builder(
+          padding: const EdgeInsets.all(12),
           itemCount: products.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: 0.77,
+            childAspectRatio: 0.68,
           ),
           itemBuilder: (context, index) {
             final p = products[index];
@@ -36,7 +37,7 @@ class ProductGrid extends ConsumerWidget {
               "productPrice": p["productPrice"],
               "productImage": p["productImage"],
               "productDescription": p["productDescription"],
-              "brandName": p["brandName"],
+              "grams": p["grams"],
             };
 
             final qty = ref.watch(cartProvider.notifier).getQty(p.id);
@@ -66,47 +67,40 @@ class ProductGrid extends ConsumerWidget {
                         fit: BoxFit.contain,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     Text(
                       p["productName"],
                       style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-
-                    const Spacer(),
-
+                    const SizedBox(height: 4),
+                    Text(
+                      p["grams"],
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           "₹${p["productPrice"]}",
                           style: const TextStyle(
-                            fontSize: 20,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Colors.deepOrange,
                           ),
                         ),
-
                         qty == 0
                             ? InkWell(
                                 onTap: () {
                                   cartNotifier.increaseQty(productData);
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        "${p["productName"]} added to cart",
-                                      ),
-                                      duration:
-                                          const Duration(milliseconds: 800),
-                                    ),
-                                  );
                                 },
                                 child: Container(
                                   height: 40,
@@ -143,7 +137,6 @@ class ProductGrid extends ConsumerWidget {
                                         color: Colors.white,
                                       ),
                                     ),
-
                                     Text(
                                       qty.toString(),
                                       style: const TextStyle(
@@ -152,7 +145,6 @@ class ProductGrid extends ConsumerWidget {
                                         fontSize: 14,
                                       ),
                                     ),
-
                                     GestureDetector(
                                       onTap: () {
                                         cartNotifier.increaseQty(productData);

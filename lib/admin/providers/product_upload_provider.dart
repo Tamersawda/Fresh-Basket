@@ -1,8 +1,7 @@
 import 'dart:io';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:random_string/random_string.dart';
-import '../providers/database_provider.dart';
 
 final productUploadProvider =
     Provider<ProductUploadController>((ref) {
@@ -15,35 +14,34 @@ class ProductUploadController {
   ProductUploadController(this.ref);
 
   Future<void> uploadProduct({
-    required File image,
-    required String name,
-    required String brand,
-    required String price,
-    required String description,
-    required String categoryId,
-    required String categoryName,
-  }) async {
-    String productId = randomAlphaNumeric(10);
+  required File image,
+  required String name,
+  required String price,
+  required String grams,
+  required String description,
+  required String categoryId,
+  required String categoryName,
+}) async {
+  final fileName = DateTime.now().millisecondsSinceEpoch.toString();
 
-    Reference storageRef =
-        FirebaseStorage.instance.ref().child("productImages/$productId");
+  final refStorage =
+      FirebaseStorage.instance.ref().child('products/$fileName');
 
-    UploadTask task = storageRef.putFile(image);
-    TaskSnapshot snapshot = await task;
+  await refStorage.putFile(image);
 
-    String imageUrl = await snapshot.ref.getDownloadURL();
+  final imageUrl = await refStorage.getDownloadURL();
 
-    Map<String, dynamic> productData = {
-      "productId": productId,
-      "productName": name,
-      "brandName": brand,
-      "productPrice": double.parse(price),
-      "productDescription": description,
-      "categoryId": categoryId,
-      "categoryName": categoryName,
-      "productImage": imageUrl,
-    };
+  await FirebaseFirestore.instance.collection('products').add({
+    "productName": name,
+    "productPrice": price,
+    "grams": grams,
+    "productDescription": description,
+    "productImage": imageUrl,
+    "categoryId": categoryId,
+    "categoryName": categoryName,
+    "createdAt": Timestamp.now(),
+  });
+}
 
-    await ref.read(databaseProvider).addProducts(productData);
-  }
+
 }

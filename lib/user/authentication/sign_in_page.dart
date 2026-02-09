@@ -175,7 +175,7 @@ class SignUpPage extends ConsumerWidget {
                   const Text("Already have an account?"),
                   TextButton(
                     onPressed: () {
-                      Navigator.push(
+                      Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (_) => LoginPage()),
                       );

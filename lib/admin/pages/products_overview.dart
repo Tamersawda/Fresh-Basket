@@ -47,10 +47,12 @@ class _ProductsOverviewState extends State<ProductsOverview> {
     String docId,
     String prevName,
     String prevPrice,
+    String prevGrams,
     String prevCategory,
   ) {
     final nameController = TextEditingController(text: prevName);
     final priceController = TextEditingController(text: prevPrice);
+    final gramsController = TextEditingController(text: prevGrams);
     String selectedCategory = prevCategory;
 
     showDialog(
@@ -74,6 +76,13 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                   hintText: "Enter Product Price",
                 ),
               ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: gramsController,
+                decoration: const InputDecoration(
+                  hintText: "Enter Weight (grams)",
+                ),
+              ),
             ],
           ),
           actions: [
@@ -89,6 +98,7 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                     .update({
                   "productName": nameController.text.trim(),
                   "productPrice": priceController.text.trim(),
+                  "grams": gramsController.text.trim(),
                   "categoryName": selectedCategory,
                 });
 
@@ -131,7 +141,6 @@ class _ProductsOverviewState extends State<ProductsOverview> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 10),
-      
                 const Text(
                   "Products Overview",
                   style: TextStyle(
@@ -140,9 +149,7 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                     color: Colors.black,
                   ),
                 ),
-      
                 const SizedBox(height: 5),
-      
                 Text(
                   "Manage your grocery product list easily",
                   style: TextStyle(
@@ -150,9 +157,7 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                     color: Colors.grey.shade600,
                   ),
                 ),
-      
                 const SizedBox(height: 20),
-      
                 Expanded(
                   child: StreamBuilder<QuerySnapshot>(
                     stream: productStream,
@@ -163,9 +168,8 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                           child: CircularProgressIndicator(),
                         );
                       }
-      
-                      if (!snapshot.hasData ||
-                          snapshot.data!.docs.isEmpty) {
+
+                      if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
                         return const Center(
                           child: Text(
                             "No Products Available",
@@ -173,14 +177,14 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                           ),
                         );
                       }
-      
+
                       final products = snapshot.data!.docs;
-      
+
                       return ListView.builder(
                         itemCount: products.length,
                         itemBuilder: (context, index) {
                           final product = products[index];
-      
+
                           return Container(
                             margin: const EdgeInsets.only(bottom: 14),
                             padding: const EdgeInsets.all(14),
@@ -206,9 +210,7 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-      
                                 const SizedBox(width: 14),
-      
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -239,10 +241,17 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                                           color: Colors.deepOrange,
                                         ),
                                       ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        product["grams"],
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey.shade700,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
-      
                                 Column(
                                   children: [
                                     IconButton(
@@ -255,6 +264,7 @@ class _ProductsOverviewState extends State<ProductsOverview> {
                                           product.id,
                                           product["productName"].toString(),
                                           product["productPrice"].toString(),
+                                          product["grams"].toString(),
                                           product["categoryName"].toString(),
                                         );
                                       },
@@ -281,14 +291,17 @@ class _ProductsOverviewState extends State<ProductsOverview> {
               ],
             ),
           ),
-      
           Positioned(
             bottom: 25,
             right: 25,
             child: FloatingActionButton(
               backgroundColor: AppColor.mainTextColor,
               elevation: 6,
-              child: const Icon(Icons.add, size: 30,color: AppColor.backgroundTextfieldColor,),
+              child: const Icon(
+                Icons.add,
+                size: 30,
+                color: AppColor.backgroundTextfieldColor,
+              ),
               onPressed: () {
                 Navigator.push(
                   context,

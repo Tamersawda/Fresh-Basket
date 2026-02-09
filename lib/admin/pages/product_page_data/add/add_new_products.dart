@@ -21,8 +21,7 @@ class _AddNewProductsState extends ConsumerState<AddNewProducts> {
   final TextEditingController productPriceController = TextEditingController();
   final TextEditingController productDescriptionController =
       TextEditingController();
-  final TextEditingController productBrandNameController =
-      TextEditingController();
+  final TextEditingController productGramsController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
   File? _image;
@@ -58,8 +57,8 @@ class _AddNewProductsState extends ConsumerState<AddNewProducts> {
   Future<void> uploadProduct() async {
     if (_image == null ||
         productNameController.text.isEmpty ||
-        productBrandNameController.text.isEmpty ||
         productPriceController.text.isEmpty ||
+        productGramsController.text.isEmpty ||
         productDescriptionController.text.isEmpty ||
         selectedCategoryId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -76,8 +75,8 @@ class _AddNewProductsState extends ConsumerState<AddNewProducts> {
       await ref.read(productUploadProvider).uploadProduct(
             image: _image!,
             name: productNameController.text.trim(),
-            brand: productBrandNameController.text.trim(),
             price: productPriceController.text.trim(),
+            grams: productGramsController.text.trim(),
             description: productDescriptionController.text.trim(),
             categoryId: selectedCategoryId!,
             categoryName: selectedCategoryName!,
@@ -178,15 +177,16 @@ class _AddNewProductsState extends ConsumerState<AddNewProducts> {
                     const SizedBox(height: 15),
 
                     TextFormField(
-                      controller: productBrandNameController,
-                      decoration: customFieldDecoration("Brand Name"),
+                      controller: productPriceController,
+                      keyboardType: TextInputType.number,
+                      decoration: customFieldDecoration("Product Price"),
                     ),
                     const SizedBox(height: 15),
 
                     TextFormField(
-                      controller: productPriceController,
-                      keyboardType: TextInputType.number,
-                      decoration: customFieldDecoration("Product Price"),
+                      controller: productGramsController,
+                      keyboardType: TextInputType.text,
+                      decoration: customFieldDecoration("Weight (grams)"),
                     ),
                     const SizedBox(height: 15),
 

@@ -12,10 +12,9 @@ class ProductDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cartNotifier = ref.read(cartProvider.notifier);
-
     final qty = ref.watch(cartProvider.notifier).getQty(product["productId"]);
 
-    String formatPrice(double price) {
+    String formatPrice(dynamic price) {
       return "₹${price.toString()}";
     }
 
@@ -53,8 +52,6 @@ class ProductDetailPage extends ConsumerWidget {
                               imageUrl: product['productImage'],
                               height: 220,
                               fit: BoxFit.contain,
-                              placeholder: (context, url) =>
-                                  const CircularProgressIndicator(),
                             ),
                           ),
                           Positioned(
@@ -87,12 +84,12 @@ class ProductDetailPage extends ConsumerWidget {
                               color: AppColor.mainTextColor,
                             ),
                           ),
-                          const SizedBox(height: 5),
-                          const Text(
-                            "Available in stock",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
+                          const SizedBox(height: 6),
+                          Text(
+                            product['grams'],
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
                               color: AppColor.secondaryTextColor,
                             ),
                           ),
@@ -110,7 +107,6 @@ class ProductDetailPage extends ConsumerWidget {
                             product['productDescription'],
                             style: const TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w500,
                               color: AppColor.secondaryTextColor,
                             ),
                           ),
@@ -122,7 +118,6 @@ class ProductDetailPage extends ConsumerWidget {
               ),
             ],
           ),
-
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Row(
@@ -136,28 +131,18 @@ class ProductDetailPage extends ConsumerWidget {
                     color: Colors.white,
                   ),
                 ),
-
-                Container(
-                  height: 50,
-                  width: 160,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: qty == 0
-                      ? InkWell(
-                          onTap: () {
-                            cartNotifier.increaseQty(product);
-
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "${product['productName']} added to cart!",
-                                ),
-                                duration: const Duration(milliseconds: 800),
-                              ),
-                            );
-                          },
+                qty == 0
+                    ? InkWell(
+                        onTap: () {
+                          cartNotifier.increaseQty(product);
+                        },
+                        child: Container(
+                          height: 50,
+                          width: 150,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(30),
+                          ),
                           child: const Center(
                             child: Text(
                               "Add to Cart",
@@ -168,21 +153,28 @@ class ProductDetailPage extends ConsumerWidget {
                               ),
                             ),
                           ),
-                        )
-                      : Row(
+                        ),
+                      )
+                    : Container(
+                        height: 50,
+                        width: 150,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             IconButton(
                               onPressed: () {
-                                cartNotifier.decreaseQty(product["productId"]);
+                                cartNotifier
+                                    .decreaseQty(product["productId"]);
                               },
                               icon: const Icon(
                                 Icons.remove,
-                                size: 18,
                                 color: AppColor.mainTextColor,
                               ),
                             ),
-
                             Text(
                               qty.toString(),
                               style: const TextStyle(
@@ -191,20 +183,18 @@ class ProductDetailPage extends ConsumerWidget {
                                 color: AppColor.mainTextColor,
                               ),
                             ),
-
                             IconButton(
                               onPressed: () {
                                 cartNotifier.increaseQty(product);
                               },
                               icon: const Icon(
                                 Icons.add,
-                                size: 18,
                                 color: AppColor.mainTextColor,
                               ),
                             ),
                           ],
                         ),
-                ),
+                      ),
               ],
             ),
           ),

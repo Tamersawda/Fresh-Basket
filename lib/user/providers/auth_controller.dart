@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:groccery_app/user/providers/auth_provider.dart';
+import 'package:groccery_app/user/providers/user_role_provider.dart';
 
 final authControllerProvider =
     StateNotifierProvider<AuthController, bool>((ref) {
@@ -25,6 +26,9 @@ class AuthController extends StateNotifier<bool> {
             password: password,
             context: context,
           );
+
+      ref.invalidate(authStateProvider);
+      ref.invalidate(userRoleProvider);
     } finally {
       state = false;
     }
@@ -45,6 +49,9 @@ class AuthController extends StateNotifier<bool> {
             password: password,
             context: context,
           );
+
+      ref.invalidate(authStateProvider);
+      ref.invalidate(userRoleProvider);
     } finally {
       state = false;
     }

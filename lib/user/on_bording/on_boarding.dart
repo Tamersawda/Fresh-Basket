@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:groccery_app/user/authentication/sign_in_page.dart';
 import 'package:groccery_app/user/utils/app_color.dart';
 
 class OnBoarding extends StatefulWidget {
@@ -11,7 +10,6 @@ class OnBoarding extends StatefulWidget {
 }
 
 class _OnBoardingState extends State<OnBoarding> {
-
   final PageController _controller = PageController();
   int currentPage = 0;
 
@@ -28,7 +26,7 @@ class _OnBoardingState extends State<OnBoarding> {
         curve: Curves.easeInOut,
       );
     } else {
-      widget.onFinish?.call();
+      widget.onFinish?.call(); 
     }
   }
 
@@ -93,16 +91,18 @@ class _OnBoardingState extends State<OnBoarding> {
               ],
             ),
           ),
+
           const SizedBox(height: 20),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: List.generate(3, (index) => buildDot(index)),
           ),
-      
+
           const SizedBox(height: 30),
-      
+
           Text(
-            'Welcome to Groccery Shop',
+            'Welcome to Grocery Shop',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColor.mainContainerColor,
@@ -110,13 +110,13 @@ class _OnBoardingState extends State<OnBoarding> {
               fontWeight: FontWeight.bold,
             ),
           ),
-      
+
           const SizedBox(height: 20),
-      
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 25),
             child: Text(
-              'Embrace on a cultural journey with fresh ingredients brought right to your kitchen. Explore a world of flavours and culinary delights with us.',
+              'Fresh ingredients delivered to your doorstep. Explore a world of flavours and grocery essentials with ease.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColor.backgroundTextfieldColor,
@@ -125,9 +125,9 @@ class _OnBoardingState extends State<OnBoarding> {
               ),
             ),
           ),
-      
+
           const Spacer(),
-      
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SizedBox(
@@ -152,7 +152,7 @@ class _OnBoardingState extends State<OnBoarding> {
               ),
             ),
           ),
-      
+
           const SizedBox(height: 30),
         ],
       ),

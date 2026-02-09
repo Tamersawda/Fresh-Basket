@@ -16,32 +16,35 @@ class FirebaseAuthServices {
   Stream<User?> get authState => _auth.authStateChanges();
 
   Future<void> signUpWithEmail({
-    required String name,
-    required String email,
-    required String password,
-    required BuildContext context,
-  }) async {
-    try {
-      UserCredential userCredential =
-          await _auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+  required String name,
+  required String email,
+  required String password,
+  required BuildContext context,
+}) async {
+  try {
+    UserCredential userCredential =
+        await _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
 
-      await _firestore
-          .collection("users")
-          .doc(userCredential.user!.uid)
-          .set({
-        "name": name,
-        "email": email,
-        "uid": userCredential.user!.uid,
-      });
+    await _firestore
+        .collection("users")
+        .doc(userCredential.user!.uid)
+        .set({
+      "name": name,
+      "email": email,
+      "uid": userCredential.user!.uid,
+      "role": "user",   // default role
+      "createdAt": FieldValue.serverTimestamp(),
+    });
 
-      showSnackBar(context, "Account created successfully!");
-    } on FirebaseAuthException catch (e) {
-      showSnackBar(context, e.message ?? "Signup failed");
-    }
+    showSnackBar(context, "Account created successfully!");
+  } on FirebaseAuthException catch (e) {
+    showSnackBar(context, e.message ?? "Signup failed");
   }
+}
+
 
   Future<void> loginWithEmail({
     required String email,

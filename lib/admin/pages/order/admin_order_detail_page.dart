@@ -396,6 +396,13 @@ class _AdminOrderDetailsPageState
                                               color: Colors.grey,
                                             ),
                                           ),
+                                          Text(
+                                            item["grams"],
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
